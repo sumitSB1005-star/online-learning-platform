@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Learning Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <h1>Online Learning Platform</h1>
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('courses')">Courses</button>
+    <button onclick="showSection('myCourses')">My Courses</button>
+    <button onclick="showSection('admin')">Admin</button>
+  </nav>
+</header>
+
+<section id="loginSection" class="active">
+
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+  </div>
+
+</section>
+
+<!-- HOME -->
+<section id="home">
+
+  <div class="hero">
+    <h2>Learn Anytime, Anywhere 🚀</h2>
+    <p>Upgrade your skills with online courses</p>
+
+    <button onclick="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</section>
+<!-- COURSES -->
+<section id="courses">
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search courses..." onkeyup="searchCourses()">
+  </div>
+
+  <div class="course-container" id="courseContainer"></div>
+</section>
+
+<!-- MY COURSES -->
+ <!-- ADMIN SECTION -->
+<section id="admin">
+
+  <div class="login-box">
+
+    <h2>Add New Course</h2>
+
+    <input
+      type="text"
+      id="courseTitle"
+      placeholder="Course Title"
+    >
+
+    <input
+      type="text"
+      id="courseDuration"
+      placeholder="Duration"
+    >
+
+    <textarea
+      id="courseDescription"
+      placeholder="Course Description">
+    </textarea>
+
+    <button onclick="addCourse()">
+      Add Course
+    </button>
+
+  </div>
+
+</section>
+<section id="myCourses">
+  <h2>My Courses</h2>
+  <div id="myCourseContainer"></div>
+</section>
+
+<!-- CERTIFICATE MODAL -->
+<div id="certificateModal" class="modal">
+  <div class="modal-content">
+    <h2>🎉 Congratulations!</h2>
+    <p>You completed the course.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
